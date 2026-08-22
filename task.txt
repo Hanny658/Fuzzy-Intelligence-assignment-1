@@ -1,1 +1,9 @@
-The Iris dataset consists of 150 samples of attributes of the Iris flowers from the following classes: Setosa, Virginica and Versicolor. Each class has 50 samples. The four attributes are Sepal Width (SW), Sepal Length (SL), Petal Width (PW) and Petal Length (PL). Using a total of 10 bins, quantize the data set into the joint histogram distribution for each of the dimension; namely: SW, SL, PW, PL. Determine the joint probability distribution for each of the attribute. Determine the class a prior probabilities, conditional probabilities and posterior probabilities for even bins. Subsequently verify Bayes' Formula. Prepare the histogram, the joint probability distribution P(C, X) as well as the P(ri|C) and P(C|i) for odd bins as a word doc. This is an individual assignment. Sample size is 150. Do not resample.
+The Iris dataset consists of 150 samples of attributes of the Iris flowers from the following classes: Setosa, Virginica and Versicolor. Each class has 50 samples. The four attributes are Sepal Width (SW), Sepal Length (SL), Petal Width (PW) and Petal Length (PL). 
+
+-Using a total of 10 bins, quantize the data set into the joint histogram distribution for each of the dimension; namely: SW, SL, PW, PL. 
+- Determine the joint probability distribution for each of the attribute. 
+- Determine the class a prior probabilities, conditional probabilities and posterior probabilities for even bins. 
+-Subsequently verify Bayes' Formula. 
+- Prepare the histogram, the joint probability distribution P(C, X) as well as the P(ri|C) and P(C|i) for odd bins as a word doc. 
+
+This is an individual assignment. Sample size is 150. Do not resample.
