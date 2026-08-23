@@ -1,0 +1,20 @@
+\begin{table}[!htbp]\centering
+\small
+\caption{Petal Length (PL) (even bins): the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:lik-post-PL-even}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{2}$ & $r_{4}$ & $r_{6}$ & $r_{8}$ & $r_{10}$ \\
+\scriptsize  & interval & [0.34, 0.58) & [0.82, 1.06) & [1.30, 1.54) & [1.78, 2.02) & [2.26, 2.50] \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{8}{50}{0.1600} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{0}{50}{0.0000} & \fd{7}{50}{0.1400} & \fd{30}{50}{0.6000} & \fd{1}{50}{0.0200} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{3}{50}{0.0600} & \fd{22}{50}{0.4400} & \fd{14}{50}{0.2800} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{8}{8}{1.0000} & \fd{0}{7}{0.0000} & \fd{0}{33}{0.0000} & \fd{0}{23}{0.0000} & \fd{0}{14}{0.0000} \\
+ & Virginica & \fd{0}{8}{0.0000} & \fd{7}{7}{1.0000} & \fd{30}{33}{0.9091} & \fd{1}{23}{0.0435} & \fd{0}{14}{0.0000} \\
+ & Versicolor & \fd{0}{8}{0.0000} & \fd{0}{7}{0.0000} & \fd{3}{33}{0.0909} & \fd{22}{23}{0.9565} & \fd{14}{14}{1.0000} \\
+ & $N(r_i)$ & 8 & 7 & 33 & 23 & 14 \\
+\bottomrule
+\end{tabular}}
+\end{table}

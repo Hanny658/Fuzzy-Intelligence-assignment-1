@@ -1,0 +1,30 @@
+\begin{table}[H]\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Verification of Bayes' formula for Sepal Width (SW) (even bins): $P(C\mid r_i)$ computed as $P(r_i\mid C)P(C)/P(r_i)$ with $P(r_i)=\sum_{C'}P(r_i\mid C')P(C')$ (``Bayes'') against $N(C,r_i)/N(r_i)$ read directly from the joint histogram (``Direct''). $|\Delta|$ is the absolute difference.}\label{tab:bayes-SW}
+\fitbox{%
+\begin{tabular}{llccccccccc}
+\toprule
+Bin & Class & $N(C,r_i)$ & $N(r_i)$ & $P(r_i\mid C)$ & $P(C)$ & $P(r_i\mid C)\,P(C)$ & $P(r_i)$ & $\text{Bayes } P(C\mid r_i)$ & $\text{Direct } P(C\mid r_i)$ & $|\Delta|$ \\
+\midrule
+$r_{2}$ & Setosa & 19 & 23 & 0.3800 & 0.3333 & 0.1267 & 0.1533 & 0.8261 & 0.8261 & $1.1\times10^{-16}$ \\
+ & Virginica & 3 & 23 & 0.0600 & 0.3333 & 0.0200 & 0.1533 & 0.1304 & 0.1304 & $2.8\times10^{-17}$ \\
+ & Versicolor & 1 & 23 & 0.0200 & 0.3333 & 0.0067 & 0.1533 & 0.0435 & 0.0435 & $6.9\times10^{-18}$ \\
+\midrule
+$r_{4}$ & Setosa & 9 & 27 & 0.1800 & 0.3333 & 0.0600 & 0.1800 & 0.3333 & 0.3333 & 0 \\
+ & Virginica & 16 & 27 & 0.3200 & 0.3333 & 0.1067 & 0.1800 & 0.5926 & 0.5926 & 0 \\
+ & Versicolor & 2 & 27 & 0.0400 & 0.3333 & 0.0133 & 0.1800 & 0.0741 & 0.0741 & 0 \\
+\midrule
+$r_{6}$ & Setosa & 0 & 26 & 0.0000 & 0.3333 & 0.0000 & 0.1733 & 0.0000 & 0.0000 & 0 \\
+ & Virginica & 11 & 26 & 0.2200 & 0.3333 & 0.0733 & 0.1733 & 0.4231 & 0.4231 & 0 \\
+ & Versicolor & 15 & 26 & 0.3000 & 0.3333 & 0.1000 & 0.1733 & 0.5769 & 0.5769 & 0 \\
+\midrule
+$r_{8}$ & Setosa & 0 & 6 & 0.0000 & 0.3333 & 0.0000 & 0.0400 & 0.0000 & 0.0000 & 0 \\
+ & Virginica & 2 & 6 & 0.0400 & 0.3333 & 0.0133 & 0.0400 & 0.3333 & 0.3333 & $5.6\times10^{-17}$ \\
+ & Versicolor & 4 & 6 & 0.0800 & 0.3333 & 0.0267 & 0.0400 & 0.6667 & 0.6667 & $1.1\times10^{-16}$ \\
+\midrule
+$r_{10}$ & Setosa & 0 & 6 & 0.0000 & 0.3333 & 0.0000 & 0.0400 & 0.0000 & 0.0000 & 0 \\
+ & Virginica & 0 & 6 & 0.0000 & 0.3333 & 0.0000 & 0.0400 & 0.0000 & 0.0000 & 0 \\
+ & Versicolor & 6 & 6 & 0.1200 & 0.3333 & 0.0400 & 0.0400 & 1.0000 & 1.0000 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

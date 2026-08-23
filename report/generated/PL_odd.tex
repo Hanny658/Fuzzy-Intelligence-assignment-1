@@ -1,0 +1,28 @@
+\begin{table}[H]\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Petal Length (PL) (odd bins): the joint histogram $N(C,r_i)$, the joint probability $P(C,r_i)=N(C,r_i)/N$, the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:counts-joint-lik-post-PL-odd}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{1}$ & $r_{3}$ & $r_{5}$ & $r_{7}$ & $r_{9}$ \\
+\scriptsize  & interval & [0.10, 0.34) & [0.58, 0.82) & [1.06, 1.30) & [1.54, 1.78) & [2.02, 2.26) \\
+\midrule
+$N(C,r_i)$ & Setosa & 41 & 1 & 0 & 0 & 0 \\
+ & Virginica & 0 & 0 & 8 & 4 & 0 \\
+ & Versicolor & 0 & 0 & 0 & 2 & 9 \\
+ & $N(r_i)$ & 41 & 1 & 8 & 6 & 9 \\
+\midrule
+$P(C,r_i)$ & Setosa & \fd{41}{150}{0.2733} & \fd{1}{150}{0.0067} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} \\
+ & Virginica & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{8}{150}{0.0533} & \fd{4}{150}{0.0267} & \fd{0}{150}{0.0000} \\
+ & Versicolor & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{2}{150}{0.0133} & \fd{9}{150}{0.0600} \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{41}{50}{0.8200} & \fd{1}{50}{0.0200} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{8}{50}{0.1600} & \fd{4}{50}{0.0800} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{2}{50}{0.0400} & \fd{9}{50}{0.1800} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{41}{41}{1.0000} & \fd{1}{1}{1.0000} & \fd{0}{8}{0.0000} & \fd{0}{6}{0.0000} & \fd{0}{9}{0.0000} \\
+ & Virginica & \fd{0}{41}{0.0000} & \fd{0}{1}{0.0000} & \fd{8}{8}{1.0000} & \fd{4}{6}{0.6667} & \fd{0}{9}{0.0000} \\
+ & Versicolor & \fd{0}{41}{0.0000} & \fd{0}{1}{0.0000} & \fd{0}{8}{0.0000} & \fd{2}{6}{0.3333} & \fd{9}{9}{1.0000} \\
+\bottomrule
+\end{tabular}}
+\end{table}

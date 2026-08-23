@@ -1,0 +1,20 @@
+\begin{table}[!htbp]\centering
+\small
+\caption{Petal Width (PW) (even bins): the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:lik-post-PW-even}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{2}$ & $r_{4}$ & $r_{6}$ & $r_{8}$ & $r_{10}$ \\
+\scriptsize  & interval & [1.59, 2.18) & [2.77, 3.36) & [3.95, 4.54) & [5.13, 5.72) & [6.31, 6.90] \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{13}{50}{0.2600} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{0}{50}{0.0000} & \fd{3}{50}{0.0600} & \fd{25}{50}{0.5000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{1}{50}{0.0200} & \fd{18}{50}{0.3600} & \fd{5}{50}{0.1000} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{13}{13}{1.0000} & \fd{0}{3}{0.0000} & \fd{0}{26}{0.0000} & \fd{0}{18}{0.0000} & \fd{0}{5}{0.0000} \\
+ & Virginica & \fd{0}{13}{0.0000} & \fd{3}{3}{1.0000} & \fd{25}{26}{0.9615} & \fd{0}{18}{0.0000} & \fd{0}{5}{0.0000} \\
+ & Versicolor & \fd{0}{13}{0.0000} & \fd{0}{3}{0.0000} & \fd{1}{26}{0.0385} & \fd{18}{18}{1.0000} & \fd{5}{5}{1.0000} \\
+ & $N(r_i)$ & 13 & 3 & 26 & 18 & 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

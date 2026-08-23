@@ -1,0 +1,17 @@
+Take attribute Sepal Width (SW) and bin $r_{4} = [5.38, 5.74)$. From the joint histogram, $N(C, r_{4})$ is 9 (Setosa), 16 (Virginica), 2 (Versicolor), so $N(r_{4}) = 27$ and $N = 150$ samples in total with $N(C)=50$ per class.
+The ingredients of Bayes' formula are the prior, the three class-conditional probabilities and the evidence obtained from them by the law of total probability:
+\begin{align*}
+P(C) &= \tfrac{50}{150} = 0.3333\quad\text{for every class},\\
+P(r_{4}\mid\text{Setosa}) &= \tfrac{9}{50} = 0.1800,\\
+P(r_{4}\mid\text{Virginica}) &= \tfrac{16}{50} = 0.3200,\\
+P(r_{4}\mid\text{Versicolor}) &= \tfrac{2}{50} = 0.0400,\\
+P(r_{4}) &= \sum_{C'} P(r_{4}\mid C')\,P(C')\\
+&= 0.1800\cdot0.3333 + 0.3200\cdot0.3333 + 0.0400\cdot0.3333 = 0.1800 = \tfrac{27}{150}.
+\end{align*}
+Bayes' formula $P(C\mid r_{4}) = P(r_{4}\mid C)\,P(C)/P(r_{4})$ then gives the posteriors below, shown next to the value $N(C,r_{4})/N(r_{4})$ read directly from the joint histogram:
+\begin{align*}
+P(\text{Setosa}\mid r_{4}) &= \frac{0.1800\cdot0.3333}{0.1800} = 0.3333 &&\text{direct: } \tfrac{9}{27} = 0.3333\\
+P(\text{Virginica}\mid r_{4}) &= \frac{0.3200\cdot0.3333}{0.1800} = 0.5926 &&\text{direct: } \tfrac{16}{27} = 0.5926\\
+P(\text{Versicolor}\mid r_{4}) &= \frac{0.0400\cdot0.3333}{0.1800} = 0.0741 &&\text{direct: } \tfrac{2}{27} = 0.0741.
+\end{align*}
+The two routes agree for every class, and the three posteriors sum to 1.0000. Algebraically this is no accident: substituting the count definitions gives $\frac{N(C,r_i)}{N(C)}\cdot\frac{N(C)}{N}\Big/\frac{N(r_i)}{N} = \frac{N(C,r_i)}{N(r_i)}$.

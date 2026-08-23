@@ -1,0 +1,20 @@
+\begin{table}[!htbp]\centering
+\small
+\caption{Sepal Width (SW) (even bins): the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:lik-post-SW-even}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{2}$ & $r_{4}$ & $r_{6}$ & $r_{8}$ & $r_{10}$ \\
+\scriptsize  & interval & [4.66, 5.02) & [5.38, 5.74) & [6.10, 6.46) & [6.82, 7.18) & [7.54, 7.90] \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{19}{50}{0.3800} & \fd{9}{50}{0.1800} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{3}{50}{0.0600} & \fd{16}{50}{0.3200} & \fd{11}{50}{0.2200} & \fd{2}{50}{0.0400} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{1}{50}{0.0200} & \fd{2}{50}{0.0400} & \fd{15}{50}{0.3000} & \fd{4}{50}{0.0800} & \fd{6}{50}{0.1200} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{19}{23}{0.8261} & \fd{9}{27}{0.3333} & \fd{0}{26}{0.0000} & \fd{0}{6}{0.0000} & \fd{0}{6}{0.0000} \\
+ & Virginica & \fd{3}{23}{0.1304} & \fd{16}{27}{0.5926} & \fd{11}{26}{0.4231} & \fd{2}{6}{0.3333} & \fd{0}{6}{0.0000} \\
+ & Versicolor & \fd{1}{23}{0.0435} & \fd{2}{27}{0.0741} & \fd{15}{26}{0.5769} & \fd{4}{6}{0.6667} & \fd{6}{6}{1.0000} \\
+ & $N(r_i)$ & 23 & 27 & 26 & 6 & 6 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,194 @@
+% AI6124 Neuro Evolution and Fuzzy Intelligence -- Assignment 1
+% Build:  uv run python scripts/run.py        (regenerates generated/*.tex and figures/, then runs latexmk)
+%    or:  latexmk -pdf -cd report/report.tex  (after the fragments exist)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{totalnumber}{6}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+
+% ---- macros filled in by the generator ------------------------------------
+\input{generated/macros}
+
+% fraction + decimal cell used in the probability tables, e.g. 9/150 (0.0600)
+\newcommand{\fd}[3]{$#1/#2$\,{\scriptsize(#3)}}
+\renewcommand{\arraystretch}{1.0}
+% shrink a box to the line width only if it is too wide
+\newcommand{\fitbox}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+% ---- fill in ---------------------------------------------------------------
+\newcommand{\studentname}{Hanny}
+\newcommand{\matric}{Matric No. G25123456X}
+
+\title{\vspace{-1.2cm}\textbf{AI6124 Neuro Evolution and Fuzzy Intelligence}\\[2pt]
+       \large AI6124 Assignment 1: Visualization, Data Analysis on the Iris Data\vspace{-2pt}}
+\author{\studentname\ (\matric)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+% =============================================================================
+\section{Data and Method}\label{sec:method}
+
+The data file contains $N=\nSamples$ Iris samples, 50 from each of the classes \emph{Setosa} ($C{=}1$),
+\emph{Virginica} ($C{=}2$) and \emph{Versicolor} ($C{=}3$), with 4 attributes recorded to one decimal place:
+Sepal Width (SW), Sepal Length (SL), Petal Width (PW) and Petal Length (PL).
+\footnote{Names follow the header of the supplied \texttt{iris data.doc}.}  
+The full sample is used as given; nothing is
+resampled.  $X$ denotes one attribute at a time, $r_i$ ($i=1,\dots,\nBins$) its $i$-th bin and $C$ the class.
+Bins are numbered from~1, so the even bins are $r_2,r_4,r_6,r_8,r_{10}$ and the odd bins $r_1,r_3,r_5,r_7,r_9$.
+
+\paragraph{Quantisation.}
+Each attribute is quantised independently into \nBins{} equal-width bins over its observed range,
+\begin{equation}
+  w=\frac{\max X-\min X}{\nBins},\quad e_k=\min X+k\,w\ \ (k=0,\dots,\nBins),\quad
+  r_i=[e_{i-1},e_i)\ \ (i\le 9),\quad r_{10}=[e_9,e_{10}],
+  \label{eq:bins}
+\end{equation}
+i.e.\ bins are half-open on the right and the last one is closed.
+This is important because three interior edges actually collided with datavalues ($6.1$ for SW, $3.2$ for SL, $1.3$ for PL);
+such a value belongs to the \emph{upper} bin. 
+Table~\ref{tab:edges} lists the widths and edges.
+
+\input{generated/edges}
+
+\paragraph{Probabilities.}
+With $N(C,r_i)$ the number of class-$C$ samples in bin $r_i$, $N(C)=\sum_i N(C,r_i)=50$ and
+$N(r_i)=\sum_C N(C,r_i)$, all required distributions are relative frequencies:
+\begin{equation}
+\begin{gathered}
+  P(C,X{=}r_i)=\frac{N(C,r_i)}{N}\ \text{(joint)},\qquad
+  P(C)=\frac{N(C)}{N}\ \text{(prior)},\qquad
+  P(r_i)=\frac{N(r_i)}{N}\ \text{(marginal)},\\[2pt]
+  P(r_i\mid C)=\frac{N(C,r_i)}{N(C)}\ \text{(class-conditional)},\qquad
+  P(C\mid r_i)=\frac{N(C,r_i)}{N(r_i)}\ \text{(posterior)}.
+\end{gathered}
+\label{eq:defs}
+\end{equation}
+The posterior is undefined for an empty bin ($N(r_i)=0$); this happens for \emptyBins{} and is marked ``--''.
+Bayes' formula expresses the posterior through the class-conditional probabilities and the priors alone,
+\begin{equation}
+  P(C\mid r_i)=\frac{P(r_i\mid C)\,P(C)}{P(r_i)},\qquad P(r_i)=\sum_{C'}P(r_i\mid C')\,P(C'),
+  \label{eq:bayes}
+\end{equation}
+and is verified in Section~\ref{sec:bayes} by evaluating its right-hand side from \eqref{eq:defs} and comparing
+with $N(C,r_i)/N(r_i)$.
+
+% =============================================================================
+\section{Joint Histograms and Joint Probability Distributions \texorpdfstring{$P(C,X)$}{P(C,X)}}\label{sec:hist}
+
+Figure~\ref{fig:hist} shows the joint histograms of the four attributes; Tables~\ref{tab:counts-joint-SW-all}--%
+\ref{tab:counts-joint-PL-all} give the counts $N(C,r_i)$ with their bin totals $N(r_i)$ and, directly
+beneath, the joint probability $P(C,r_i)=N(C,r_i)/\nSamples$.  Every count block sums to $N=\nSamples$ and every
+probability block to $1$ before rounding; the row sums of $P(C,r_i)$ are the priors $P(C)=50/150=\tfrac13$ and its column sums the
+marginals $P(r_i)=N(r_i)/150$.
+
+\begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth]{hist_overview}
+  \caption{Joint histograms $N(C,r_i)$ of the four attributes (one bar per class in every bin).  Bin intervals
+  are listed in the tables below.}
+  \label{fig:hist}
+\end{figure}
+
+\input{generated/SW_hist_joint}
+\input{generated/SL_hist_joint}
+\input{generated/PW_hist_joint}
+\input{generated/PL_hist_joint}
+
+% =============================================================================
+\section{Even Bins: Class Prior, Conditional and Posterior Probabilities}\label{sec:even}
+
+The data set is balanced, so the class prior probability is the same for every class and attribute:
+$P(C)=N(C)/N=50/150=0.3333$.  For the even bins $r_2,r_4,r_6,r_8,r_{10}$ of every attribute,
+Tables~\ref{tab:lik-post-SW-even}--\ref{tab:lik-post-PL-even} give the class-conditional probabilities
+$P(r_i\mid C)$ and the posterior probabilities $P(C\mid r_i)$ of \eqref{eq:defs}; each cell shows the defining
+fraction followed by its decimal value, so every entry can be traced to the counts of Section~\ref{sec:hist}.
+Each row of $P(r_i\mid C)$ over all ten bins sums to $1$, and each column of $P(C\mid r_i)$ sums to $1$.
+
+\input{generated/SW_even}
+\input{generated/SL_even}
+\input{generated/PW_even}
+\input{generated/PL_even}
+
+% =============================================================================
+\section{Verification of Bayes' Formula}\label{sec:bayes}
+\input{generated/worked_example}
+
+Table~\ref{tab:bayes-\exampleAttr} repeats the comparison for all even bins of \exampleAttr: the column
+``Bayes'' is $P(r_i\mid C)P(C)/P(r_i)$ with $P(r_i)=\sum_{C'}P(r_i\mid C')P(C')$ computed from the conditional
+probabilities and priors only, the column ``Direct'' is $N(C,r_i)/N(r_i)$ read from the histogram, and
+$|\Delta|$ is their absolute difference -- zero up to floating-point round-off.  Note that the evidence from the
+law of total probability equals the marginal of the joint distribution, $\sum_{C'}P(r_i\mid C')P(C')=N(r_i)/N$,
+as it must.  The same check was run programmatically for every bin of every attribute; the largest difference
+found is $\maxBayesDiff$.  Bayes' formula is therefore verified on the data.
+
+\input{generated/bayes_even}
+
+% =============================================================================
+\section{Odd Bins: Histogram, \texorpdfstring{$P(C,X)$}{P(C,X)}, \texorpdfstring{$P(r_i\mid C)$}{P(ri|C)} and \texorpdfstring{$P(C\mid r_i)$}{P(C|ri)}}\label{sec:odd}
+
+Figure~\ref{fig:hist-odd} shows the joint histograms restricted to the odd bins $r_1,r_3,r_5,r_7,r_9$ of every
+attribute, and Tables~\ref{tab:counts-joint-lik-post-SW-odd}--\ref{tab:counts-joint-lik-post-PL-odd} collect,
+for the same bins, the joint histogram $N(C,r_i)$ with the bin totals $N(r_i)$, the joint probability
+$P(C,r_i)=N(C,r_i)/150$, the class-conditional probability $P(r_i\mid C)=N(C,r_i)/50$ and the posterior
+probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$ of \eqref{eq:defs}.  Each probability cell shows the defining fraction
+followed by its decimal value, so every entry can be traced to the counts above it.
+
+\begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth]{hist_overview_odd}
+  \caption{Joint histograms $N(C,r_i)$ of the four attributes for the odd bins $r_1,r_3,r_5,r_7,r_9$ (one bar
+  per class in every bin).}
+  \label{fig:hist-odd}
+\end{figure}
+
+\input{generated/SW_odd}
+\input{generated/SL_odd}
+\input{generated/PW_odd}
+\input{generated/PL_odd}
+
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Ten equal-width bins per attribute, with the edge rule \eqref{eq:bins} stated explicitly, partition all
+        150 samples without loss; $P(C,X)$ sums to one for every attribute and its row sums return the priors
+        $P(C)=\tfrac13$ of the balanced design.
+  \item The petal attributes (PW, PL) separate the classes almost perfectly: their low bins are occupied only by
+        Setosa ($P(\text{Setosa}\mid r_i)=1$), the high bins only by Versicolor, and just a few middle bins are
+        shared between Virginica and Versicolor.  Sepal Length (SL) is the weakest attribute -- its central bins
+        contain all three classes and the posteriors stay close to the prior -- with Sepal Width (SW) in between.
+  \item Bayes' formula \eqref{eq:bayes} is verified: the posterior computed from $P(r_i\mid C)$ and $P(C)$ equals
+        the posterior read directly from the joint histogram for every bin and class (largest difference
+        $\maxBayesDiff$), which is the identity
+        $\frac{N(C,r_i)}{N(C)}\cdot\frac{N(C)}{N}\big/\frac{N(r_i)}{N}=\frac{N(C,r_i)}{N(r_i)}$ realised
+        numerically.  The only caveat is an empty bin (\emptyBins), where $P(r_i)=0$ and the posterior is undefined.
+\end{itemize}
+
+\section{AI Usage Disclosure}\label{sec:ai-disclosure}
+
+This assignment was written by the student, with the assistance of AI tools (ChatGPT and Claude) for grammar, style checking and code generation. 
+The student has verified that all content is original and that any AI-generated suggestions have been critically evaluated and appropriately integrated.
+
+\end{document}

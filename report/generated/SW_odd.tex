@@ -1,0 +1,28 @@
+\begin{table}[H]\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sepal Width (SW) (odd bins): the joint histogram $N(C,r_i)$, the joint probability $P(C,r_i)=N(C,r_i)/N$, the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:counts-joint-lik-post-SW-odd}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{1}$ & $r_{3}$ & $r_{5}$ & $r_{7}$ & $r_{9}$ \\
+\scriptsize  & interval & [4.30, 4.66) & [5.02, 5.38) & [5.74, 6.10) & [6.46, 6.82) & [7.18, 7.54) \\
+\midrule
+$N(C,r_i)$ & Setosa & 9 & 12 & 1 & 0 & 0 \\
+ & Virginica & 0 & 2 & 9 & 7 & 0 \\
+ & Versicolor & 0 & 0 & 6 & 11 & 5 \\
+ & $N(r_i)$ & 9 & 14 & 16 & 18 & 5 \\
+\midrule
+$P(C,r_i)$ & Setosa & \fd{9}{150}{0.0600} & \fd{12}{150}{0.0800} & \fd{1}{150}{0.0067} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} \\
+ & Virginica & \fd{0}{150}{0.0000} & \fd{2}{150}{0.0133} & \fd{9}{150}{0.0600} & \fd{7}{150}{0.0467} & \fd{0}{150}{0.0000} \\
+ & Versicolor & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{6}{150}{0.0400} & \fd{11}{150}{0.0733} & \fd{5}{150}{0.0333} \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{9}{50}{0.1800} & \fd{12}{50}{0.2400} & \fd{1}{50}{0.0200} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{0}{50}{0.0000} & \fd{2}{50}{0.0400} & \fd{9}{50}{0.1800} & \fd{7}{50}{0.1400} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{6}{50}{0.1200} & \fd{11}{50}{0.2200} & \fd{5}{50}{0.1000} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{9}{9}{1.0000} & \fd{12}{14}{0.8571} & \fd{1}{16}{0.0625} & \fd{0}{18}{0.0000} & \fd{0}{5}{0.0000} \\
+ & Virginica & \fd{0}{9}{0.0000} & \fd{2}{14}{0.1429} & \fd{9}{16}{0.5625} & \fd{7}{18}{0.3889} & \fd{0}{5}{0.0000} \\
+ & Versicolor & \fd{0}{9}{0.0000} & \fd{0}{14}{0.0000} & \fd{6}{16}{0.3750} & \fd{11}{18}{0.6111} & \fd{5}{5}{1.0000} \\
+\bottomrule
+\end{tabular}}
+\end{table}

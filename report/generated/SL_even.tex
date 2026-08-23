@@ -1,0 +1,20 @@
+\begin{table}[!htbp]\centering
+\small
+\caption{Sepal Length (SL) (even bins): the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:lik-post-SL-even}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{2}$ & $r_{4}$ & $r_{6}$ & $r_{8}$ & $r_{10}$ \\
+\scriptsize  & interval & [2.24, 2.48) & [2.72, 2.96) & [3.20, 3.44) & [3.68, 3.92) & [4.16, 4.40] \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{1}{50}{0.0200} & \fd{1}{50}{0.0200} & \fd{16}{50}{0.3200} & \fd{9}{50}{0.1800} & \fd{2}{50}{0.0400} \\
+ & Virginica & \fd{6}{50}{0.1200} & \fd{13}{50}{0.2600} & \fd{5}{50}{0.1000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{10}{50}{0.2000} & \fd{10}{50}{0.2000} & \fd{2}{50}{0.0400} & \fd{0}{50}{0.0000} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{1}{7}{0.1429} & \fd{1}{24}{0.0417} & \fd{16}{31}{0.5161} & \fd{9}{11}{0.8182} & \fd{2}{2}{1.0000} \\
+ & Virginica & \fd{6}{7}{0.8571} & \fd{13}{24}{0.5417} & \fd{5}{31}{0.1613} & \fd{0}{11}{0.0000} & \fd{0}{2}{0.0000} \\
+ & Versicolor & \fd{0}{7}{0.0000} & \fd{10}{24}{0.4167} & \fd{10}{31}{0.3226} & \fd{2}{11}{0.1818} & \fd{0}{2}{0.0000} \\
+ & $N(r_i)$ & 7 & 24 & 31 & 11 & 2 \\
+\bottomrule
+\end{tabular}}
+\end{table}

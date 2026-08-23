@@ -1,0 +1,29 @@
+\begin{table}[H]\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Petal Width (PW) (odd bins): the joint histogram $N(C,r_i)$, the joint probability $P(C,r_i)=N(C,r_i)/N$, the class-conditional probability $P(r_i\mid C)=N(C,r_i)/N(C)$, the posterior probability $P(C\mid r_i)=N(C,r_i)/N(r_i)$.}\label{tab:counts-joint-lik-post-PW-odd}
+\fitbox{%
+\begin{tabular}{llccccc}
+\toprule
+ & Class & $r_{1}$ & $r_{3}$ & $r_{5}$ & $r_{7}$ & $r_{9}$ \\
+\scriptsize  & interval & [1.00, 1.59) & [2.18, 2.77) & [3.36, 3.95) & [4.54, 5.13) & [5.72, 6.31) \\
+\midrule
+$N(C,r_i)$ & Setosa & 37 & 0 & 0 & 0 & 0 \\
+ & Virginica & 0 & 0 & 8 & 14 & 0 \\
+ & Versicolor & 0 & 0 & 0 & 15 & 11 \\
+ & $N(r_i)$ & 37 & 0 & 8 & 29 & 11 \\
+\midrule
+$P(C,r_i)$ & Setosa & \fd{37}{150}{0.2467} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} \\
+ & Virginica & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{8}{150}{0.0533} & \fd{14}{150}{0.0933} & \fd{0}{150}{0.0000} \\
+ & Versicolor & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{0}{150}{0.0000} & \fd{15}{150}{0.1000} & \fd{11}{150}{0.0733} \\
+\midrule
+$P(r_i\mid C)$ & Setosa & \fd{37}{50}{0.7400} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} \\
+ & Virginica & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{8}{50}{0.1600} & \fd{14}{50}{0.2800} & \fd{0}{50}{0.0000} \\
+ & Versicolor & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{0}{50}{0.0000} & \fd{15}{50}{0.3000} & \fd{11}{50}{0.2200} \\
+\midrule
+$P(C\mid r_i)$ & Setosa & \fd{37}{37}{1.0000} & -- & \fd{0}{8}{0.0000} & \fd{0}{29}{0.0000} & \fd{0}{11}{0.0000} \\
+ & Virginica & \fd{0}{37}{0.0000} & -- & \fd{8}{8}{1.0000} & \fd{14}{29}{0.4828} & \fd{0}{11}{0.0000} \\
+ & Versicolor & \fd{0}{37}{0.0000} & -- & \fd{0}{8}{0.0000} & \fd{15}{29}{0.5172} & \fd{11}{11}{1.0000} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize Bin $r_{3}$ contains no samples ($N(r_i)=0$), so the posterior is undefined there (marked --).\end{minipage}
+\end{table}
